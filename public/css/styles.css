@@ -1,0 +1,29 @@
+body {
+  background: #f8f9fa;
+  min-height: 100vh;
+}
+
+.navbar-brand {
+  font-weight: 700;
+}
+
+.card {
+  border: none;
+}
+
+.badge {
+  font-size: 0.95rem;
+}
+
+footer {
+  margin-top: 2rem;
+}
+
+#map,
+#dispatcher-map,
+#responder-map,
+#admin-map,
+#detail-map {
+  border-radius: 0.75rem;
+  border: 1px solid #dee2e6;
+}

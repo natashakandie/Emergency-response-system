@@ -1,0 +1,54 @@
+<%- include('../layouts/main', { title: 'Citizen Dashboard' }) %>
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2>Citizen Dashboard</h2>
+    <p class="text-muted">Track active incidents, report emergencies, and view status updates.</p>
+  </div>
+  <a class="btn btn-primary" href="/api/incidents/report">Report Incident</a>
+</div>
+<div class="row gy-4">
+  <div class="col-lg-8">
+    <div class="card shadow-sm p-3">
+      <h5>Active Incidents</h5>
+      <% if (incidents && incidents.length) { %>
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Severity</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% incidents.forEach(incident => { %>
+                <tr>
+                  <td><%= incident.title %></td>
+                  <td><%= incident.incident_type %></td>
+                  <td><span class="badge bg-warning text-dark"><%= incident.status %></span></td>
+                  <td><%= incident.severity %></td>
+                  <td><a class="btn btn-sm btn-outline-primary" href="/api/incidents/<%= incident.id %>">View</a></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } else { %>
+        <p class="text-muted">No incidents reported yet.</p>
+      <% } %>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card shadow-sm p-3">
+      <h5>Live Map</h5>
+      <div id="map" style="height: 350px;"></div>
+    </div>
+  </div>
+</div>
+<script src="/js/dashboard.js"></script>
+<script>
+  const incidents = <%- JSON.stringify(incidents || []) %>;
+  renderIncidentMap('map', incidents);
+</script>

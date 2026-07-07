@@ -1,0 +1,74 @@
+<%- include('../layouts/main', { title: 'Report Incident' }) %>
+<div class="row justify-content-center mt-4">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3>Report an Emergency</h3>
+        <% if (errors && errors.length) { %>
+          <div class="alert alert-danger">
+            <ul class="mb-0">
+              <% errors.forEach(error => { %>
+                <li><%= error.msg %></li>
+              <% }) %>
+            </ul>
+          </div>
+        <% } %>
+        <form method="POST" action="/api/incidents/report" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input name="title" type="text" class="form-control" value="<%= oldInputs.title || '' %>" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="description" class="form-control" rows="4" required><%= oldInputs.description || '' %></textarea>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Incident Type</label>
+              <select name="incident_type_id" class="form-select" required>
+                <option value="1">Fire</option>
+                <option value="2">Medical</option>
+                <option value="3">Accident</option>
+                <option value="4">Security</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Severity</label>
+              <select name="severity" class="form-select" required>
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+                <option>Critical</option>
+              </select>
+            </div>
+          </div>
+          <div class="row g-3 mt-3">
+            <div class="col-md-6">
+              <label class="form-label">Classification</label>
+              <input name="classification" type="text" class="form-control" value="<%= oldInputs.classification || '' %>" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Resource Recommendation</label>
+              <input name="resource_recommendation" type="text" class="form-control" value="<%= oldInputs.resource_recommendation || '' %>" />
+            </div>
+          </div>
+          <div class="row g-3 mt-3">
+            <div class="col-md-6">
+              <label class="form-label">Latitude</label>
+              <input name="latitude" type="text" class="form-control" value="<%= oldInputs.latitude || '' %>" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Longitude</label>
+              <input name="longitude" type="text" class="form-control" value="<%= oldInputs.longitude || '' %>" required />
+            </div>
+          </div>
+          <div class="mb-3 mt-3">
+            <label class="form-label">Upload Image</label>
+            <input name="image" type="file" class="form-control" accept="image/*" />
+          </div>
+          <button class="btn btn-success">Submit Incident</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

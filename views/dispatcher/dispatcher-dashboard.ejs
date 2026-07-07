@@ -1,0 +1,43 @@
+<%- include('../layouts/main', { title: 'Dispatcher Dashboard' }) %>
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2>Dispatcher Dashboard</h2>
+    <p class="text-muted">Assign incidents, prioritize responses, and monitor field progress.</p>
+  </div>
+  <a class="btn btn-success" href="/api/incidents/report">Create Incident</a>
+</div>
+<div class="card shadow-sm mb-4 p-3">
+  <h5>Incident Queue</h5>
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Type</th>
+          <th>Status</th>
+          <th>Severity</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% incidents.forEach(incident => { %>
+          <tr>
+            <td><%= incident.title %></td>
+            <td><%= incident.incident_type %></td>
+            <td><%= incident.status %></td>
+            <td><%= incident.severity %></td>
+            <td><a class="btn btn-sm btn-outline-primary" href="/api/incidents/<%= incident.id %>">Details</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="card shadow-sm p-3">
+  <h5>Current Incident Map</h5>
+  <div id="dispatcher-map" style="height: 360px;"></div>
+</div>
+<script>
+  const incidents = <%- JSON.stringify(incidents || []) %>;
+  renderIncidentMap('dispatcher-map', incidents);
+</script>

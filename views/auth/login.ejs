@@ -1,0 +1,27 @@
+<%- include('../layouts/main', { title: 'Login' }) %>
+<div class="row justify-content-center mt-5">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="card-title mb-4">Login to ERIMS</h3>
+        <% if (error) { %>
+          <div class="alert alert-danger"><%= error %></div>
+        <% } %>
+        <form method="POST" action="/auth/login">
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input name="email" type="email" class="form-control" value="<%= oldInputs.email || '' %>" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input name="password" type="password" class="form-control" required />
+          </div>
+          <button class="btn btn-primary w-100">Login</button>
+        </form>
+        <div class="mt-3 text-center">
+          <small>New to ERIMS? <a href="/auth/register">Create an account</a></small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

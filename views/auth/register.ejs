@@ -1,0 +1,45 @@
+<%- include('../layouts/main', { title: 'Register' }) %>
+<div class="row justify-content-center mt-5">
+  <div class="col-md-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="card-title mb-4">Register for ERIMS</h3>
+        <% if (errors && errors.length) { %>
+          <div class="alert alert-danger">
+            <ul class="mb-0">
+              <% errors.forEach(error => { %>
+                <li><%= error.msg %></li>
+              <% }) %>
+            </ul>
+          </div>
+        <% } %>
+        <form method="POST" action="/auth/register">
+          <div class="row gy-3">
+            <div class="col-md-6">
+              <label class="form-label">Name</label>
+              <input name="name" type="text" class="form-control" value="<%= oldInputs.name || '' %>" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <input name="email" type="email" class="form-control" value="<%= oldInputs.email || '' %>" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Password</label>
+              <input name="password" type="password" class="form-control" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Role</label>
+              <select name="role_id" class="form-select" required>
+                <option value="1">Citizen</option>
+                <option value="2">Dispatcher</option>
+                <option value="3">Responder</option>
+                <option value="4">Administrator</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-success w-100 mt-4">Register</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

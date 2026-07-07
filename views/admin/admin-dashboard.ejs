@@ -1,0 +1,75 @@
+<%- include('../layouts/main', { title: 'Admin Dashboard' }) %>
+<div class="row gy-4">
+  <div class="col-xl-8">
+    <div class="card shadow-sm p-3 mb-4">
+      <h4>System Analytics</h4>
+      <div class="row text-center mt-3">
+        <div class="col-sm-3">
+          <div class="p-3 bg-light rounded shadow-sm">
+            <h5>Users</h5>
+            <p class="display-6"><%= users.length %></p>
+          </div>
+        </div>
+        <div class="col-sm-3">
+          <div class="p-3 bg-light rounded shadow-sm">
+            <h5>Open Incidents</h5>
+            <p class="display-6"><%= incidents.filter(i => i.status === 'Pending').length %></p>
+          </div>
+        </div>
+        <div class="col-sm-3">
+          <div class="p-3 bg-light rounded shadow-sm">
+            <h5>In Progress</h5>
+            <p class="display-6"><%= incidents.filter(i => i.status === 'In Progress').length %></p>
+          </div>
+        </div>
+        <div class="col-sm-3">
+          <div class="p-3 bg-light rounded shadow-sm">
+            <h5>Resolved</h5>
+            <p class="display-6"><%= incidents.filter(i => i.status === 'Resolved').length %></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card shadow-sm p-3">
+      <h4>User Management</h4>
+      <div class="table-responsive">
+        <table class="table table-hover mt-3">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Joined</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% users.forEach(user => { %>
+              <tr>
+                <td><%= user.name %></td>
+                <td><%= user.email %></td>
+                <td><%= user.role %></td>
+                <td><%= new Date(user.created_at).toLocaleDateString() %></td>
+                <td>
+                  <form method="POST" action="/api/users/<%= user.id %>?_method=DELETE" class="d-inline">
+                    <button class="btn btn-sm btn-outline-danger">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-4">
+    <div class="card shadow-sm p-3">
+      <h4>Incident Heatmap</h4>
+      <div id="admin-map" style="height: 420px;"></div>
+    </div>
+  </div>
+</div>
+<script>
+  const incidents = <%- JSON.stringify(incidents || []) %>;
+  renderIncidentMap('admin-map', incidents);
+</script>
